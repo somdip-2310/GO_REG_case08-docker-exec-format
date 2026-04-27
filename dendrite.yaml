@@ -1,0 +1,36 @@
+# dendrite.yaml - minimal config for SnapDeploy free tier
+version: 2
+
+global:
+  server_name: "your-app.snapdeploy.app"  # CHANGE THIS to your actual subdomain
+  private_key: /etc/dendrite/matrix_key.pem
+  trusted_third_party_id_servers:
+    - matrix.org
+
+  database:
+    connection_string: file:///var/dendrite/dendrite.db?_busy_timeout=5000&_txlock=immediate
+    max_open_conns: 5
+    max_idle_conns: 2
+
+client_api:
+  registration_disabled: false
+  rate_limiting:
+    enabled: false
+
+media_api:
+  base_path: /var/dendrite/media
+  max_file_size_bytes: 10485760  # 10MB - keep small for free tier
+
+sync_api:
+  search:
+    enabled: false  # saves memory
+
+app_service_api: {}
+room_server: {}
+federation_api:
+  send_max_retries: 3
+key_server: {}
+user_api: {}
+relay_api: {}
+push_server: {}
+mscs: {}
